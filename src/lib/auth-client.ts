@@ -3,7 +3,7 @@ import { inferAdditionalFields } from "better-auth/client/plugins"
 import type { auth } from "./auth"
 
 export const authClient = createAuthClient({
-    baseURL: process.env.NEXT_PUBLIC_URL,
+    baseURL: typeof window !== "undefined" ? window.location.origin : process.env.NEXT_PUBLIC_URL,
     plugins: [inferAdditionalFields<typeof auth>()]
 })
 

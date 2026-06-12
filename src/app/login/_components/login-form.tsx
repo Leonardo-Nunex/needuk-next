@@ -31,7 +31,14 @@ export const useLoginForm = () => {
 
             // Verificar se houve erro na autenticação
             if (result?.error) {
-                throw new Error(result.error.message || 'Email ou senha inválidos');
+                const status = result.error.status;
+                const message = result.error.message || '';
+
+                if (status === 500 || message.includes('SERVER_ERROR')) {
+                    throw new Error('Erro no servidor ao verificar login. Confira a conexão com o banco de dados.');
+                }
+
+                throw new Error(message || 'Email ou senha inválidos');
             }
 
             // Verificar se a autenticação foi bem-sucedida
@@ -47,7 +54,11 @@ export const useLoginForm = () => {
             }, 1000);
         },
         onError: (error) => {
-            if (error.includes('INVALID_EMAIL_OR_PASSWORD') ||
+            if (error.includes('servidor') ||
+                error.includes('banco de dados') ||
+                error.includes('SERVER_ERROR')) {
+                showError(error);
+            } else if (error.includes('INVALID_EMAIL_OR_PASSWORD') ||
                 error.includes('Invalid email or password') ||
                 error.includes('Email ou senha inválidos')) {
                 showError('Email ou senha inválidos. Tente novamente.');

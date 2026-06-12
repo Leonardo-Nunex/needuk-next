@@ -7,6 +7,11 @@ export const auth = betterAuth({
         provider: "postgresql", // or "mysql", "postgresql", ...etc
     }),
     baseURL: process.env.NEXT_PUBLIC_URL || "http://localhost:3000",
+    trustedOrigins: [
+        process.env.NEXT_PUBLIC_URL,
+        "http://localhost:3000",
+        "http://localhost:3001",
+    ].filter(Boolean) as string[],
     emailAndPassword: {
         enabled: true,
         requireEmailVerification: false,

@@ -76,6 +76,10 @@ Modelagem com Prisma e PostgreSQL, contemplando:
 - **Vagas e candidaturas**: alunos e gestores se candidatam, acompanhando o status; vagas aceitas são sempre visíveis ao candidato, independentemente do status da vaga, e aparecem no topo.
 - **Sistema de notificações**: toda ação relevante (convite, decisão de candidatura, medalha) dispara comunicações e todas as notificações antigas são limpas automaticamente após leitura prolongada.
 
+## Demonstração
+
+Para apresentar o sistema com a base demo completa, consulte [`DEMO_PLAYBOOK.md`](./DEMO_PLAYBOOK.md).
+
 ## Configuração do Ambiente
 
 **Pré-requisitos**: Node.js 18+, npm ou yarn e acesso a um banco PostgreSQL.
